@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Course Recommendation System</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="icon" type="image/png" sizes="256x256" href="image/login-image.png">
+</head>
+<body>
+    <div class="login-wrapper">
+        <!-- Left Side - Welcome Section with Light Blue Background -->
+        <div class="login-left slide-right">
+            <div class="left-content">
+                <div class="image-container">
+                    <img src="image/login-image.png"Education" class="hero-image">
+                </div>
+                <h1 class="welcome-title">Welcome!</h1>
+                <p class="welcome-description">Find the best course that matches your results, personality and future goals</p>
+            </div>
+        </div>
+
+        <!-- Right Side - Login Form with White Background -->
+        <div class="login-right slide-left">
+            <div class="form-container">
+                <h2 class="form-title">Login</h2>
+                <p class="form-subtitle">Please login to continue</p>
+
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="hello_world@gmail.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword()">🙊</button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <a href="forgot_password.html" class="forgot-link">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="btn-login btn-animate">Login</button>
+
+                    <div class="signup-link">
+                        <p>Don't have an account? <a href="signup.html">Sign up</a></p>
+                    </div>
+                </form>
+
+                <div id="errorMessage" class="error-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        function togglePassword() {
+            const passwordField = document.getElementById('password');
+            const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordField.setAttribute('type', type);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Personality Test - Course Recommendation System</title>
+    <link rel="stylesheet" href="css/test.css">
+    <link rel="icon" type="image/png" sizes="256x256" href="image/login-image.png">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-nav">
+                <img src="image/login-image.png" alt="Logo" class="nav-logo">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="spm_result.html">SPM Result</a></li>
+                <li><a href="personality_test.html" class="active">Personality Test</a></li>
+                <li><a href="recommendation.html">Recommended Course</a></li>
+            </ul>
+            <div class="profile-icon">
+                <a href="profile.html">
+                    <img src="image/profile-image.png" alt="Profile" class="profile-img">
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Wrapper - Will have two columns initially, then full width after test starts -->
+    <div class="test-main-wrapper" id="testMainWrapper">
+        <!-- Left Side - Light Blue Background with Image (Hidden during test) -->
+        <div class="test-left-side" id="testLeftSide">
+            <div class="left-image-container">
+                <img src="image/test-image.png" alt="Personality Test" class="personality-image">
+            </div>
+        </div>
+
+        <!-- Right Side - White Background with Test Content -->
+        <div class="test-right-side" id="testRightSide">
+            <!-- Test Content Container -->
+            <div class="test-content-container" id="testContentContainer">
+                <div id="testIntro" class="test-intro-section">
+                    <h1 class="personality-title">Personality Test</h1>
+                    <p class="personality-description">This test will help us understand your interests, preferences and work style. It contains 10 questions</p>
+                    
+                    <div class="test-info-grid">
+                        <div class="info-card">
+                            <div class="info-icon">⏱️</div>
+                            <div class="info-text">
+                                <div class="info-title">Duration</div>
+                                <div class="info-value">About 10 - 15 minutes</div>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">☑️</div>
+                            <div class="info-text">
+                                <div class="info-title">Questions</div>
+                                <div class="info-value">10 statements</div>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">⚪</div>
+                            <div class="info-text">
+                                <div class="info-title">Type</div>
+                                <div class="info-value">Multiple Choice</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="start-test-btn" onclick="startTest()">Start Test</button>
+                </div>
+
+                <div id="testContainer" style="display: none;">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="testProgress"></div>
+                    </div>
+                    <div class="test-card" id="questionCard">
+                        <h3 id="questionText" class="question-text"></h3>
+                        <div class="options-container" id="optionsContainer"></div>
+                        <div class="test-navigation">
+                            <button class="btn-prev" id="prevBtn" onclick="previousQuestion()">Previous</button>
+                            <button class="btn-next" id="nextBtn" onclick="nextQuestion()">Next</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="testCompleted" style="display: none;" class="test-completed-section">
+                    <div class="completed-content">
+                        <div class="check-icon">✓</div>
+                        <h2>Test Completed!</h2>
+                        <p>Thank you for completing the personality test.</p>
+                        <p>Click the button below to see your recommended courses.</p>
+                        <button class="view-recommendation-btn" onclick="viewRecommendation()">View Recommendation</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/test.js"></script>
+</body>
+</html>

@@ -1,0 +1,1176 @@
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', 'Inter', sans-serif;
+    background: #FFFFFF;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Login Container */
+.login-container {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    height: 1024px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    overflow: hidden;
+}
+
+/* Background Image 1 */
+.bg-image-1 {
+    position: absolute;
+    width: 1521px;
+    height: 1522px;
+    left: 0px;
+    top: -249px;
+    background: url('https://www.transparenttextures.com/patterns/cubes.png');
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+/* Background Image 2 - Decorative Circle */
+.bg-image-2 {
+    position: absolute;
+    width: 490px;
+    height: 490px;
+    left: 146px;
+    top: 84px;
+    background: linear-gradient(135deg, #7B61FF 0%, #9B86FF 100%);
+    border-radius: 50%;
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+/* Welcome Section - Left Side */
+.welcome-section {
+    position: absolute;
+    width: 516px;
+    left: 133px;
+    top: 525px;
+}
+
+.welcome-title {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 50px;
+    line-height: 61px;
+    color: #000000;
+    margin: 0;
+}
+
+/* Login Form Container - Right Side */
+.login-form-container {
+    position: absolute;
+    left: 792px;
+    top: 84px;
+    width: 530px;
+}
+
+.login-title {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 700;
+    font-size: 64px;
+    line-height: 77px;
+    color: #000000;
+    margin: 0;
+    margin-bottom: 19px;
+}
+
+.login-subtitle {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 30px;
+    letter-spacing: 0.4px;
+    color: #B2B5BC;
+    margin: 0;
+    margin-bottom: 85px;
+}
+
+/* Input Field Groups */
+.input-field-group {
+    position: relative;
+    margin-bottom: 55px;
+}
+
+.input-field-group:last-of-type {
+    margin-bottom: 20px;
+}
+
+.input-label {
+    display: block;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 48px;
+    letter-spacing: 0.4px;
+    color: rgba(18, 18, 18, 0.87);
+    margin-bottom: 8px;
+}
+
+.input-field {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 8px 8px 8px 16px;
+    gap: 8px;
+    width: 100%;
+    height: 48px;
+    background: #FFFFFF;
+    border: 1px solid #666666;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.input-field:hover {
+    border-color: #7B61FF;
+}
+
+.input-field:focus-within {
+    border-color: #7B61FF;
+    box-shadow: 0 0 0 2px rgba(123, 97, 255, 0.2);
+}
+
+.input-text-frame {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+}
+
+.input-placeholder {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 21px;
+    letter-spacing: 0.4px;
+    color: #666666;
+}
+
+/* Hidden input for actual form submission */
+.hidden-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 1px;
+    height: 1px;
+}
+
+/* Forgot Password Link */
+.forgot-password {
+    text-align: right;
+    margin-bottom: 55px;
+}
+
+.forgot-password a {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 30px;
+    letter-spacing: 0.4px;
+    color: #7B61FF;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.forgot-password a:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+/* Login Button */
+.login-btn {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    gap: 5px;
+    width: 312px;
+    height: 49px;
+    background: #7B61FF;
+    border: 1px solid #B2B2B2;
+    border-radius: 8px;
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 100%;
+    color: #F5F5F5;
+    cursor: pointer;
+    margin: 0 auto;
+    transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+    background: #6B51EF;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(123, 97, 255, 0.3);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+/* Sign Up Link */
+.signup-link {
+    text-align: center;
+    margin-top: 36px;
+}
+
+.signup-link p {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 30px;
+    letter-spacing: 0.4px;
+    color: #B2B5BC;
+}
+
+.signup-link a {
+    color: #7B61FF;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.signup-link a:hover {
+    text-decoration: underline;
+}
+
+/* Error Message Popup */
+.error-message-popup {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #ff4444;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    z-index: 1000;
+    display: none;
+    animation: slideInRight 0.3s ease;
+}
+
+/* Success Message Popup */
+.success-message-popup {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #4CAF50;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    z-index: 1000;
+    display: none;
+    animation: slideInRight 0.3s ease;
+}
+
+/* Animations */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   SIGN UP PAGE STYLES
+   ============================================ */
+
+.signup-container {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    height: 1024px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    overflow: hidden;
+}
+
+.signup-form-container {
+    position: absolute;
+    left: 792px;
+    top: 60px;
+    width: 530px;
+}
+
+.signup-title {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 700;
+    font-size: 64px;
+    line-height: 77px;
+    color: #000000;
+    margin: 0;
+    margin-bottom: 19px;
+}
+
+.signup-subtitle {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 30px;
+    letter-spacing: 0.4px;
+    color: #B2B5BC;
+    margin: 0;
+    margin-bottom: 50px;
+}
+
+.signup-btn {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    gap: 5px;
+    width: 312px;
+    height: 49px;
+    background: #7B61FF;
+    border: 1px solid #B2B2B2;
+    border-radius: 8px;
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 100%;
+    color: #F5F5F5;
+    cursor: pointer;
+    margin: 20px auto 0;
+    transition: all 0.3s ease;
+}
+
+.signup-btn:hover {
+    background: #6B51EF;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(123, 97, 255, 0.3);
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 36px;
+}
+
+.login-link p {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 30px;
+    letter-spacing: 0.4px;
+    color: #B2B5BC;
+}
+
+.login-link a {
+    color: #7B61FF;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================
+   FORGOT PASSWORD PAGE STYLES
+   ============================================ */
+
+.forgot-container {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    height: 1024px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    overflow: hidden;
+}
+
+.forgot-form-container {
+    position: absolute;
+    left: 792px;
+    top: 150px;
+    width: 530px;
+}
+
+.forgot-title {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 700;
+    font-size: 52px;
+    line-height: 63px;
+    color: #000000;
+    margin: 0;
+    margin-bottom: 19px;
+}
+
+.forgot-subtitle {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 30px;
+    letter-spacing: 0.4px;
+    color: #B2B5BC;
+    margin: 0;
+    margin-bottom: 60px;
+}
+
+.reset-btn {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    gap: 5px;
+    width: 312px;
+    height: 49px;
+    background: #7B61FF;
+    border: 1px solid #B2B2B2;
+    border-radius: 8px;
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 100%;
+    color: #F5F5F5;
+    cursor: pointer;
+    margin: 20px auto 0;
+    transition: all 0.3s ease;
+}
+
+.reset-btn:hover {
+    background: #6B51EF;
+    transform: translateY(-2px);
+}
+
+.back-link {
+    text-align: center;
+    margin-top: 36px;
+}
+
+.back-link a {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 27px;
+    letter-spacing: 0.4px;
+    color: #7B61FF;
+    text-decoration: none;
+}
+
+.back-link a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================
+   DASHBOARD PAGE STYLES
+   ============================================ */
+
+/* Navigation Bar */
+.navbar {
+    background: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-logo {
+    width: 40px;
+    height: 40px;
+}
+
+.logo-nav span {
+    font-size: 20px;
+    font-weight: bold;
+    color: #7B61FF;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: #7B61FF;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: #333;
+    margin: 3px 0;
+    transition: 0.3s;
+}
+
+/* Main Content */
+.main-content {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.dashboard-header {
+    margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+    font-family: 'Inter';
+    font-weight: 600;
+    font-size: 28px;
+    color: #333;
+}
+
+.welcome-section {
+    background: linear-gradient(135deg, #7B61FF, #9B86FF);
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.welcome-section h2 {
+    margin-bottom: 10px;
+    font-size: 32px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #7B61FF;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.btn-secondary {
+    background: white;
+    color: #7B61FF;
+    border: 2px solid #7B61FF;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: #7B61FF;
+    color: white;
+}
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.stat-card h4 {
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #7B61FF;
+}
+
+/* ============================================
+   SPM RESULT PAGE STYLES
+   ============================================ */
+
+.page-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.page-header h1 {
+    font-family: 'Inter';
+    font-weight: 700;
+    font-size: 36px;
+    color: #000;
+}
+
+.form-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.add-subject-section {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    overflow: visible;
+}
+
+.add-subject-section h3 {
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.add-form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: visible;
+}
+
+.add-form select {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: 'Poppins';
+    height: 50px;
+    appearance: auto;
+}
+
+.btn-primary {
+    background: #7B61FF;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: #6B51EF;
+    transform: translateY(-2px);
+}
+
+.subjects-list {
+    overflow-x: auto;
+}
+
+.subjects-list h3 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+th {
+    background: #f5f5f5;
+    color: #7B61FF;
+    font-weight: 600;
+}
+
+.delete-btn {
+    background: #ff5252;
+    color: white;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: #ff1744;
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+    margin-top: 30px;
+}
+
+/* ============================================
+   PERSONALITY TEST PAGE STYLES
+   ============================================ */
+
+.test-intro {
+    text-align: center;
+}
+
+.test-info {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.info-card {
+    background: white;
+    padding: 15px 25px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.progress-bar-container {
+    background: #e0e0e0;
+    border-radius: 10px;
+    height: 10px;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #7B61FF, #9B86FF);
+    width: 0%;
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+.test-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.test-card h3 {
+    color: #7B61FF;
+    margin-bottom: 30px;
+}
+
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #f5f5f5;
+}
+
+.test-navigation {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* ============================================
+   RECOMMENDATION PAGE STYLES
+   ============================================ */
+
+.recommendation-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.recommendation-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+}
+
+.recommendation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.recommendation-header h2 {
+    color: #7B61FF;
+}
+
+.match-score {
+    font-size: 28px;
+    font-weight: bold;
+    color: #4caf50;
+}
+
+.chart-container {
+    margin: 20px 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 15px;
+}
+
+.chart-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.chart-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.chart-label {
+    width: 130px;
+    font-weight: 500;
+}
+
+.chart-bar-container {
+    flex: 1;
+    height: 30px;
+    background: #e0e0e0;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.chart-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #7B61FF, #9B86FF);
+    width: 0%;
+    transition: width 1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+    color: white;
+    font-size: 12px;
+}
+
+.chart-bar.final-bar {
+    background: linear-gradient(90deg, #4caf50, #8bc34a);
+}
+
+.course-info, .career-info {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.course-info h4, .career-info h4 {
+    color: #7B61FF;
+    margin-bottom: 10px;
+}
+
+.career-list {
+    list-style: none;
+    padding-left: 20px;
+}
+
+.career-list li {
+    margin: 8px 0;
+    position: relative;
+}
+
+.career-list li::before {
+    content: "•";
+    color: #7B61FF;
+    font-weight: bold;
+    position: absolute;
+    left: -15px;
+}
+
+/* ============================================
+   PROFILE PAGE STYLES
+   ============================================ */
+
+.profile-info {
+    margin-bottom: 30px;
+}
+
+.info-row {
+    display: flex;
+    padding: 15px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.info-row label {
+    width: 120px;
+    font-weight: 600;
+    color: #555;
+}
+
+.info-row span {
+    flex: 1;
+    color: #333;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 450px;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.6s ease-in;
+}
+
+.slide-up {
+    animation: slideUp 0.5s ease-out;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .login-container,
+    .signup-container,
+    .forgot-container {
+        max-width: 100%;
+    }
+    
+    .welcome-section {
+        left: 60px;
+        width: 400px;
+    }
+    
+    .welcome-title {
+        font-size: 36px;
+        line-height: 46px;
+    }
+    
+    .login-form-container,
+    .signup-form-container,
+    .forgot-form-container {
+        left: 520px;
+        width: 450px;
+    }
+}
+
+@media (max-width: 992px) {
+    .welcome-section {
+        display: none;
+    }
+    
+    .login-form-container,
+    .signup-form-container,
+    .forgot-form-container {
+        left: 50%;
+        transform: translateX(-50%);
+        width: 450px;
+        top: 50px;
+    }
+    
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background: white;
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        padding: 20px 0;
+    }
+    
+    .nav-menu.active {
+        left: 0;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+}
+
+@media (max-width: 576px) {
+    .login-form-container,
+    .signup-form-container,
+    .forgot-form-container {
+        width: 90%;
+    }
+    
+    .login-title,
+    .signup-title {
+        font-size: 40px;
+        line-height: 50px;
+    }
+    
+    .input-label {
+        font-size: 24px;
+        line-height: 36px;
+    }
+    
+    .login-btn,
+    .signup-btn,
+    .reset-btn {
+        width: 100%;
+    }
+    
+    .chart-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .chart-label {
+        width: 100%;
+    }
+    
+    .chart-bar-container {
+        width: 100%;
+    }
+    
+    .info-row {
+        flex-direction: column;
+    }
+    
+    .info-row label {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+}

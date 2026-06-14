@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Course Recommendation System</title>
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="icon" type="image/png" sizes="256x256" href="image/login-image.png">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-nav">
+                <img src="image/login-image.png" alt="Logo" class="nav-logo">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="spm_result.html">SPM Result</a></li>
+                <li><a href="personality_test.html">Personality Test</a></li>
+                <li><a href="recommendation.html">Recommended Course</a></li>
+            </ul>
+            <div class="profile-icon">
+                <a href="profile.html">
+                    <img src="image/profile-image.png" alt="Profile" class="profile-img">
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content fade-in">
+        <div class="page-header">
+            <h1>Profile Information</h1>
+        </div>
+
+        <div class="form-card slide-up">
+            <div class="profile-info">
+                <div class="info-row">
+                    <label>Full Name:</label>
+                    <span id="profileName">Bealyn</span>
+                </div>
+                <div class="info-row">
+                    <label>Email:</label>
+                    <span id="profileEmail">bealyn@gmail.com</span>
+                </div>
+                <div class="info-row">
+                    <label>Password:</label>
+                    <span id="profilePassword">••••••••</span>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button class="btn-primary" onclick="editProfile()">Edit Profile</button>
+                <button class="btn-secondary" onclick="location.href='dashboard.html'">Back to Dashboard</button>
+            </div>
+        </div>
+        <button class="logout-btn" onclick="window.location.href='index.html'">Logout</button>
+
+        <div id="editModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h2>Edit Profile</h2>
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="editName">
+                </div>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="editEmail">
+                </div>
+                <div class="input-group">
+                    <label>New Password (leave blank to keep current)</label>
+                    <input type="password" id="editPassword">
+                </div>
+                <button class="btn-primary" onclick="saveProfile()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

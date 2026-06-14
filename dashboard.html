@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Dashboard - Course Recommendation System</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="icon" type="image/png" sizes="256x256" href="image/login-image.png">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-nav">
+                <img src="image/login-image.png" alt="Logo" class="nav-logo">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="spm_result.html">SPM Result</a></li>
+                <li><a href="personality_test.html">Personality Test</a></li>
+                <li><a href="recommendation.html">Recommended Course</a></li>
+            </ul>
+            <div class="profile-icon">
+                <a href="profile.html">
+                    <img src="image/profile-image.png" alt="Profile" class="profile-img">
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h1>Welcome!</h1>
+            <p>Let's find the course that suits you best.</p>
+        </div>
+
+        <!-- Steps Cards -->
+        <div class="steps-container">
+            <!-- Step 1 -->
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Enter SPM Results</h3>
+                <p>Add your SPM grades to help us understand your academic strengths.</p>
+                <button class="step-btn" onclick="location.href='spm_result.html'">Start</button>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>Personality Test</h3>
+                <p>Complete the personality test to discover your interests.</p>
+                <button class="step-btn" onclick="location.href='personality_test.html'">Start</button>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>Get Recommendation</h3>
+                <p>Get personalised course recommendations just for you.</p>
+                <img src="image/recomendation-lock.png"  class="recomendation-lock">
+            </div>
+        </div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

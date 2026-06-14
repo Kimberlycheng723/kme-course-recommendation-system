@@ -1,0 +1,341 @@
+/* =========================
+   GLOBAL
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: #f5f7fb;
+    color: #333;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+    background: #fff;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    width: 55px;
+    height: 55px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #555;
+    font-size: 16px;
+    font-weight: 500;
+    transition: .3s;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: #6c63ff;
+}
+
+.nav-menu a.active {
+    position: relative;
+}
+
+.nav-menu a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 100%;
+    height: 3px;
+    background: #6c63ff;
+    border-radius: 20px;
+}
+
+.profile-img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #e6e6e6;
+    transition: .3s;
+}
+
+.profile-img:hover {
+    transform: scale(1.05);
+    border-color: #6c63ff;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+.main-content {
+    max-width: 1400px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.page-header h1 {
+    font-size: 52px;
+    font-weight: 700;
+    color: #111;
+}
+
+/* =========================
+   PROFILE CARD
+========================= */
+.form-card {
+    background: #fff;
+    border-radius: 25px;
+    padding: 40px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+}
+
+.profile-info {
+    margin-bottom: 35px;
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    padding: 24px 10px;
+    border-bottom: 1px solid #ececec;
+}
+
+.info-row label {
+    width: 180px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #444;
+}
+
+.info-row span {
+    font-size: 22px;
+    color: #222;
+}
+
+/* =========================
+   BUTTON SECTION
+========================= */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* Primary Button */
+.btn-primary {
+    background: linear-gradient(135deg,#7b61ff 0%,#6c63ff 100%);
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(123,97,255,.35);
+}
+
+/* Secondary Button */
+.btn-secondary {
+    background: white;
+    color: #7b61ff;
+    border: 2px solid #7b61ff;
+    padding: 12px 30px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-secondary:hover {
+    background: #7b61ff;
+    color: white;
+}
+
+/* =========================
+   LOGOUT BUTTON
+========================= */
+.logout-btn {
+    right: 40px;
+    bottom: 35px;
+    background: linear-gradient(135deg, #7b61ff 0%, #6c63ff 100%);
+    color: white;
+    border: none;
+    padding: 14px 34px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(123,97,255,.3);
+    transition: .3s;
+    z-index: 999;
+    transform: translate(890%,50%);
+}
+
+
+/* =========================
+   MODAL
+========================= */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 2000;
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 600px;
+    padding: 35px;
+    border-radius: 25px;
+    position: relative;
+    animation: slideUp .3s ease;
+}
+
+.modal-content h2 {
+    font-size: 38px;
+    margin-bottom: 25px;
+    color: #111;
+}
+
+.close {
+    position: absolute;
+    right: 25px;
+    top: 15px;
+    font-size: 35px;
+    cursor: pointer;
+    color: #666;
+}
+
+.close:hover {
+    color: #7b61ff;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #444;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #e5e5e5;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: .3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #7b61ff;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn .5s ease;
+}
+
+.slide-up {
+    animation: slideUp .5s ease;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+
+    .page-header h1 {
+        font-size: 36px;
+    }
+
+    .info-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .info-row label {
+        width: auto;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+    }
+
+    .logout-btn {
+        right: 20px;
+        bottom: 20px;
+    }
+}

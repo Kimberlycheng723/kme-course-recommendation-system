@@ -1,0 +1,608 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: white;
+    min-height: 100vh;
+    overflow-y: auto;
+}
+
+/* ============ NAVIGATION BAR ============ */
+.navbar {
+    background: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-logo {
+    width: 55px;
+    height: 55px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+    font-size: 15px;
+    transition: color 0.3s ease;
+    padding: 5px 0;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: #1976d2;
+}
+
+.nav-menu a.active {
+    position: relative;
+}
+
+.nav-menu a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #1976d2;
+    border-radius: 2px;
+}
+
+.profile-icon {
+    position: relative;
+    cursor: pointer;
+}
+
+.profile-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e0e0e0;
+    transition: all 0.3s ease;
+}
+
+.profile-img:hover {
+    border-color: #1976d2;
+    transform: scale(1.05);
+}
+
+/* ============ PERSONALITY TEST MAIN WRAPPER ============ */
+.test-main-wrapper {
+    display: flex;
+    min-height: calc(100vh - 70px);
+    transition: all 0.4s ease;
+}
+
+/* Full page mode - when test is active */
+.test-main-wrapper.full-page-mode {
+    display: block;
+}
+
+.test-main-wrapper.full-page-mode .test-left-side {
+    display: none;
+}
+
+.test-main-wrapper.full-page-mode .test-right-side {
+    width: 100%;
+    max-width: 100%;
+    padding: 30px 40px;
+}
+
+.test-main-wrapper.full-page-mode .test-content-container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Left Side - Light Blue Background with Image */
+.test-left-side {
+    flex: 1;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    transition: all 0.4s ease;
+}
+
+.left-image-container {
+    text-align: center;
+}
+
+.personality-image {
+    width: 280px;
+    height: auto;
+    animation: floatImage 3s ease-in-out infinite;
+}
+
+@keyframes floatImage {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Right Side - White Background */
+.test-right-side {
+    flex: 1;
+    background: white;
+    padding: 30px 40px;
+    overflow-y: auto;
+    transition: all 0.4s ease;
+}
+
+/* Test Content Container */
+.test-content-container {
+    max-width: 550px;
+    margin: 0 auto;
+    margin-top: 5%;
+    transition: all 0.4s ease;
+}
+
+/* Test Intro Section */
+.test-intro-section {
+    text-align: center;
+}
+
+.personality-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1976d2;
+    margin-bottom: 15px;
+}
+
+.personality-description {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 35px;
+    line-height: 1.5;
+}
+
+.test-info-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.info-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    padding: 15px 20px;
+    border-radius: 12px;
+    min-width: 220px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-3px);
+}
+
+.info-icon {
+    font-size: 22px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f6ff;
+    border-radius: 10px;
+}
+
+.info-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1976d2;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.info-value {
+    font-size: 14px;
+    color: #444;
+    margin-top: 3px;
+}
+
+.start-test-btn {
+    background: #1976d2;
+    color: white;
+    border: none;
+    padding: 14px 45px;
+    border-radius: 40px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.start-test-btn:hover {
+    background: #1565c0;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(25, 118, 210, 0.3);
+}
+
+/* Progress Bar */
+.progress-bar-container {
+    background: #e0e0e0;
+    border-radius: 10px;
+    height: 8px;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #1976d2, #42a5f5);
+    width: 0%;
+    height: 100%;
+    transition: width 0.3s ease;
+    border-radius: 10px;
+}
+
+/* Test Card */
+.test-card {
+    background: #f5f8fc;
+    padding: 35px;
+    border-radius: 20px;
+    width:100%;
+}
+
+.question-text {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 30px;
+    line-height: 1.4;
+}
+
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    background: white;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid #e0e0e0;
+}
+
+.option:hover {
+    background: #e3f2fd;
+    border-color: #1976d2;
+    transform: translateX(5px);
+}
+
+.option input {
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+    accent-color: #1976d2;
+}
+
+.option label {
+    cursor: pointer;
+    flex: 1;
+    color: #555;
+    font-size: 14px;
+}
+
+/* Test Navigation Buttons */
+.test-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.btn-prev, .btn-next {
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-prev {
+    background: white;
+    color: #1976d2;
+    border: 2px solid #1976d2;
+}
+
+.btn-prev:hover {
+    background: #1976d2;
+    color: white;
+}
+
+.btn-next {
+    background: #1976d2;
+    color: white;
+    border: none;
+}
+
+.btn-next:hover {
+    background: #1565c0;
+    transform: translateX(3px);
+}
+
+/* Test Completed Section */
+.test-completed-section {
+    text-align: center;
+}
+
+.completed-content {
+    background: #f5f8fc;
+    padding: 50px 40px;
+    border-radius: 20px;
+}
+
+.check-icon {
+    width: 70px;
+    height: 70px;
+    background: #4caf50;
+    color: white;
+    font-size: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    animation: checkBounce 0.5s ease;
+}
+
+@keyframes checkBounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.completed-content h2 {
+    font-size: 28px;
+    color: #1976d2;
+    margin-bottom: 15px;
+}
+
+.completed-content p {
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.view-recommendation-btn {
+    background: #1976d2;
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 40px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: all 0.3s ease;
+}
+
+.view-recommendation-btn:hover {
+    background: #1565c0;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(25, 118, 210, 0.3);
+}
+
+/* ============ RESPONSIVE DESIGN ============ */
+@media (max-width: 968px) {
+    .test-main-wrapper {
+        flex-direction: column;
+    }
+    
+    .test-main-wrapper.full-page-mode {
+        flex-direction: column;
+    }
+    
+    .test-left-side {
+        min-height: 250px;
+        padding: 30px;
+    }
+    
+    .personality-image {
+        width: 180px;
+    }
+    
+    .test-right-side {
+        padding: 25px;
+    }
+    
+    .test-main-wrapper.full-page-mode .test-right-side {
+        padding: 20px;
+    }
+    
+    .personality-title {
+        font-size: 28px;
+    }
+    
+    .test-info-grid {
+        gap: 20px;
+    }
+    
+    .test-card {
+        padding: 25px;
+    }
+    
+    .question-text {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background: white;
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+        padding: 20px 0;
+        gap: 15px;
+    }
+    
+    .nav-menu.active {
+        left: 0;
+    }
+    
+    .test-left-side {
+        min-height: 200px;
+    }
+    
+    .personality-image {
+        width: 140px;
+    }
+    
+    .test-right-side {
+        padding: 20px;
+    }
+    
+    .personality-title {
+        font-size: 24px;
+    }
+    
+    .personality-description {
+        font-size: 13px;
+    }
+    
+    .test-info-grid {
+        gap: 15px;
+    }
+    
+    .start-test-btn {
+        padding: 12px 35px;
+        font-size: 14px;
+    }
+    
+    .test-card {
+        padding: 20px;
+    }
+    
+    .question-text {
+        font-size: 16px;
+    }
+    
+    .option {
+        padding: 10px 14px;
+    }
+    
+    .option label {
+        font-size: 13px;
+    }
+    
+    .btn-prev, .btn-next {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+    
+    .completed-content {
+        padding: 35px 25px;
+    }
+    
+    .completed-content h2 {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .test-left-side {
+        min-height: 160px;
+        padding: 20px;
+    }
+    
+    .personality-image {
+        width: 100px;
+    }
+    
+    .test-right-side {
+        padding: 15px;
+    }
+    
+    .test-main-wrapper.full-page-mode .test-right-side {
+        padding: 15px;
+    }
+    
+    .personality-title {
+        font-size: 20px;
+    }
+    
+    .personality-description {
+        font-size: 12px;
+    }
+    
+    .test-card {
+        padding: 15px;
+    }
+    
+    .question-text {
+        font-size: 15px;
+    }
+    
+    .options-container {
+        gap: 8px;
+    }
+    
+    .option {
+        padding: 8px 12px;
+    }
+    
+    .btn-prev, .btn-next {
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+}
+
+/* Hide scrollbar for right side */
+.test-right-side::-webkit-scrollbar {
+    width: 4px;
+}
+
+.test-right-side::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.test-right-side::-webkit-scrollbar-thumb {
+    background: #1976d2;
+    border-radius: 4px;
+}

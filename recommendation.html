@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Course Recommendations - Smart Course Matching</title>
+    <link rel="stylesheet" href="css/recommendation.css">
+    <link rel="icon" type="image/png" sizes="256x256" href="image/login-image.png">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-nav">
+                <img src="image/login-image.png" alt="Logo" class="nav-logo">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="spm_result.html">SPM Result</a></li>
+                <li><a href="personality_test.html">Personality Test</a></li>
+                <li><a href="recommendation.html" class="active">Recommended Course</a></li>
+            </ul>
+            <div class="profile-icon">
+                <a href="profile.html">
+                    <img src="image/profile-image.png" alt="Profile" class="profile-img">
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content fade-in" id="mainContentArea">
+        <div class="page-header">
+            <h1>✨ Your Personalized Course Pathways</h1>
+            <p>Based on your SPM results & personality insights — showing courses with 65%+ match score</p>
+            <div class="stats-badge" id="matchStats"></div>
+        </div>
+
+        <div id="recommendationsContainer" style="display: none;"></div>
+
+        <div id="gridCoursesContainer" class="grid-container">
+            <div id="recommendationsGrid" class="grid-courses"></div>
+        </div>
+
+        <div id="detailViewContainer" class="detail-view-container">
+            <button id="backToGridBtn" class="back-button">Back to All Courses</button>
+            <div id="courseDetailInner" class="detail-card"></div>
+        </div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/recommendation.js"></script>
+    
+    <script>
+        let currentRecommendationsList = [];
+        
+        function renderCourseGrid(recommendations) {
+            currentRecommendationsList = recommendations;
+            const gridContainer = document.getElementById('recommendationsGrid');
+            const statsBadge = document.getElementById('matchStats');
+            
+            if (!gridContainer) return;
+            
+            if (!recommendations || recommendations.length === 0) {
+                gridContainer.innerHTML = `<div class="empty-state">
+                    <div class="empty-icon">📚</div>
+                    <h3>No course matches found</h3>
+                    <p>Unfortunately, no courses meet the 65% match threshold based on your current SPM results and personality profile.</p>
+                    <p>Consider retaking the personality test or improving your SPM subjects.</p>
+                    <div class="empty-actions">
+                        <button onclick="location.href='spm_result.html'" class="btn-outline btn-secondary">Update SPM Results</button>
+                        <button onclick="location.href='personality_test.html'" class="btn-outline btn-primary">Retake Personality Test</button>
+                    </div>
+                </div>`;
+                if (statsBadge) statsBadge.innerHTML = '0 courses matched';
+                return;
+            }
+            
+            if (statsBadge) {
+                statsBadge.innerHTML = `🎯 ${recommendations.length} course${recommendations.length > 1 ? 's' : ''} matched (65%+)`;
+            }
+            
+            const gridHTML = recommendations.map((rec, idx) => `
+                <div class="course-card" data-course-index="${idx}">
+                    <div class="card-content">
+                        <div class="card-icon">${rec.icon || '📚'}</div>
+                        <h3 class="course-title">${rec.name}</h3>
+                        <div class="match-badge ${rec.matchPercentage >= 80 ? 'excellent' : rec.matchPercentage >= 70 ? 'good' : 'moderate'}">
+                            🎯 ${rec.matchPercentage}% Match
+                        </div>
+                        <div class="card-stats">
+                            <span>📊 ${rec.academicMatch}% Academic</span>
+                            <span>❤️ ${rec.interestMatch}% Interest</span>
+                        </div>
+                        <button class="view-detail-btn" data-idx="${idx}">View Full Details</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            gridContainer.innerHTML = gridHTML;
+            
+            document.querySelectorAll('.view-detail-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const idx = btn.getAttribute('data-idx');
+                    if (idx !== null) showCourseDetail(parseInt(idx));
+                });
+            });
+            
+            document.querySelectorAll('.course-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('view-detail-btn') || e.target.classList.contains('btn-outline')) return;
+                    const idx = card.getAttribute('data-course-index');
+                    if (idx !== null) showCourseDetail(parseInt(idx));
+                });
+            });
+        }
+        
+        function showCourseDetail(index) {
+            const course = currentRecommendationsList[index];
+            if (!course) return;
+            
+            document.querySelector('.grid-container').classList.add('hidden');
+            document.getElementById('detailViewContainer').classList.add('active');
+            
+            const careersHtml = course.careers && course.careers.length 
+                ? `<ul class="career-list-detail">${course.careers.map(c => `<li>${c}</li>`).join('')}</ul>`
+                : '<p>Career paths vary based on specialization and further study.</p>';
+            
+            const matchClass = course.matchPercentage >= 80 ? 'excellent' : course.matchPercentage >= 70 ? 'good' : 'moderate';
+            
+            const detailHtml = `
+                <div class="detail-header">
+                    <div class="detail-title-section">
+                        <span class="detail-icon">${course.icon || '🎓'}</span>
+                        <h2 class="detail-title">${course.name}</h2>
+                    </div>
+                    <div class="detail-match-large ${matchClass}">
+                        ${course.matchPercentage}% Match Score
+                    </div>
+                </div>
+                
+                <div class="chart-grid" id="detailCharts">
+                    <div class="chart-item-modern">
+                        <div class="chart-label">📊 Academic Match</div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-fill" data-target="${course.academicMatch}" style="width: 0%">${course.academicMatch}%</div>
+                        </div>
+                    </div>
+                    <div class="chart-item-modern">
+                        <div class="chart-label">❤️ Interest Match</div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-fill" data-target="${course.interestMatch}" style="width: 0%">${course.interestMatch}%</div>
+                        </div>
+                    </div>
+                    <div class="chart-item-modern">
+                        <div class="chart-label">🏆 Final Compatibility</div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-fill final-fill" data-target="${course.matchPercentage}" style="width: 0%">${course.matchPercentage}%</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-section">
+                    <h4>📖 Course Overview</h4>
+                    <p>${course.overview || 'A comprehensive program designed to prepare you for a successful career in this field.'}</p>
+                </div>
+                
+                <div class="course-section">
+                    <h4>💡 Why This Course?</h4>
+                    <p>${course.explanation || generateExplanation(course.name, course.academicMatch, course.interestMatch)}</p>
+                </div>
+                
+                <div class="course-section">
+                    <h4>🚀 Future Careers & Opportunities</h4>
+                    ${careersHtml}
+                </div>
+                
+                <div class="action-buttons">
+                    <button onclick="location.href='spm_result.html'" class="btn-secondary">Update SPM Results</button>
+                    <button onclick="location.href='personality_test.html'" class="btn-outline btn-primary">Retake Personality Test</button>
+                </div>
+            `;
+            
+            document.getElementById('courseDetailInner').innerHTML = detailHtml;
+            
+            setTimeout(() => {
+                document.querySelectorAll('#detailCharts .progress-fill').forEach(bar => {
+                    const target = bar.getAttribute('data-target');
+                    if (target) {
+                        bar.style.width = target + '%';
+                    }
+                });
+            }, 100);
+        }
+        
+        function generateExplanation(courseName, academic, interest) {
+            const total = (academic + interest) / 2;
+            if (total >= 85) {
+                return `🎉 Your exceptional academic performance (${academic}%) and strong interest (${interest}%) make ${courseName} an outstanding choice! You have the perfect combination for success.`;
+            } else if (total >= 75) {
+                return `✅ Your solid academic background (${academic}%) and genuine interest (${interest}%) align very well with ${courseName}. Great fit for your profile!`;
+            } else if (total >= 65) {
+                return `📚 Your academic foundation (${academic}%) and interest level (${interest}%) indicate that ${courseName} could be a suitable path. With dedication, you can excel here.`;
+            }
+            return `ℹ️ Based on your profile, ${courseName} shows potential. Consider exploring this field further through introductory courses or informational interviews.`;
+        }
+        
+        function initBackButton() {
+            const backBtn = document.getElementById('backToGridBtn');
+            if (backBtn) {
+                backBtn.addEventListener('click', () => {
+                    document.getElementById('detailViewContainer').classList.remove('active');
+                    document.querySelector('.grid-container').classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            initBackButton();
+            if (typeof protectPage === 'function') protectPage();
+            
+            setTimeout(() => {
+                if (typeof calculateRecommendations === 'function') {
+                    const recommendations = calculateRecommendations();
+                    if (recommendations) {
+                        renderCourseGrid(recommendations);
+                        const currentUser = getCurrentUser();
+                        if (currentUser && typeof DB !== 'undefined' && DB.saveRecommendation) {
+                            DB.saveRecommendation(currentUser.userId, recommendations);
+                        }
+                    } else {
+                        renderCourseGrid([]);
+                    }
+                } else {
+                    renderCourseGrid([]);
+                }
+            }, 100);
+            
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            if (hamburger && navMenu) {
+                hamburger.addEventListener('click', () => {
+                    if (navMenu.style.display === 'flex') {
+                        navMenu.style.display = 'none';
+                    } else {
+                        navMenu.style.display = 'flex';
+                        navMenu.style.flexDirection = 'column';
+                        navMenu.style.position = 'absolute';
+                        navMenu.style.top = '70px';
+                        navMenu.style.left = '0';
+                        navMenu.style.width = '100%';
+                        navMenu.style.background = 'white';
+                        navMenu.style.padding = '1.5rem';
+                        navMenu.style.gap = '1rem';
+                        navMenu.style.boxShadow = '0 20px 25px -5px rgba(0,0,0,0.1)';
+                        navMenu.style.zIndex = '1000';
+                    }
+                });
+            }
+        });
+        
+        window.refreshCourseGrid = function() {
+            if (typeof calculateRecommendations === 'function') {
+                const newRecs = calculateRecommendations();
+                if (newRecs) {
+                    renderCourseGrid(newRecs);
+                    const detailContainer = document.getElementById('detailViewContainer');
+                    if (detailContainer.classList.contains('active')) {
+                        detailContainer.classList.remove('active');
+                        document.querySelector('.grid-container').classList.remove('hidden');
+                    }
+                }
+            }
+        };
+    </script>
+</body>
+</html>

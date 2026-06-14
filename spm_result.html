@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPM Results - Course Recommendation System</title>
+    <link rel="stylesheet" href="css/spm.css">
+    <link rel="icon" type="image/png" sizes="256x256" href="image/login-image.png">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-nav">
+                <img src="image/login-image.png" alt="Logo" class="nav-logo">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="spm_result.html" class="active">SPM Result</a></li>
+                <li><a href="personality_test.html">Personality Test</a></li>
+                <li><a href="recommendation.html">Recommended Course</a></li>
+            </ul>
+            <div class="profile-icon">
+                <a href="profile.html">
+                    <img src="image/profile-image.png" alt="Profile" class="profile-img">
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content fade-in">
+        <div class="page-header">
+            <h1>Enter Your SPM Results</h1>
+        </div>
+
+        <div class="form-card slide-up">
+            <div class="add-subject-section">
+                <h3>Add Subject & Grade</h3>
+                <div class="add-form">
+                    <select id="subjectSelect" size="1">
+                        <option value="Bahasa Melayu">Bahasa Melayu</option>
+                        <option value="English">English</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Additional Mathematics">Additional Mathematics</option>
+                        <option value="Biology">Biology</option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Physics">Physics</option>
+                        <option value="Sejarah">Sejarah</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Account">Account</option>
+                        <option value="Economic">Economic</option>
+                        <option value="Business">Business</option>
+                        <option value="Art">Art</option>
+                    </select>
+                    <select id="gradeSelect">
+                        <option value="A+">A+</option>
+                        <option value="A">A</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B">B</option>
+                        <option value="C+">C+</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                        <option value="E">E</option>
+                        <option value="G">G</option>
+                    </select>
+                    <button class="btn-primary" onclick="addSubject()">Add</button>
+                </div>
+            </div>
+
+            <div class="subjects-list">
+                <h3>Your Subject List</h3>
+                <table id="subjectsTable">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Subject</th>
+                            <th>Grade</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="subjectsBody">
+                        <tr>
+                            <td colspan="4" class="empty-row">No subjects added yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn-primary" onclick="saveSPMResults();">Save Results</button>
+                <!--<button class="btn-secondary" onclick="location.href='personality_test.html'">Next</button>-->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/spm.js"></script>
+</body>
+</html>
